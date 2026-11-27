@@ -1,0 +1,65 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ArrowLeft, Stethoscope } from '@lucide/astro';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The page you requested could not be found on Printer Surgeon."
+  noindex={true}
+  includeBusinessSchema={false}
+>
+  <section class="section section--navy bg-tech-grid not-found">
+    <div class="container container--narrow not-found__inner">
+      <span class="eyebrow">Diagnostic Code // 404</span>
+      <h1 class="not-found__title">Page Not Found</h1>
+      <p class="not-found__lead">
+        The page you were looking for may have moved or does not exist. Let&rsquo;s get you back to
+        the right department.
+      </p>
+      <div class="not-found__actions">
+        <a href="/" class="btn btn--primary">
+          <ArrowLeft size={17} aria-hidden="true" />
+          <span>Return Home</span>
+        </a>
+        <a href="/contact#ask-the-surgeon" class="btn btn--secondary">
+          <Stethoscope size={17} aria-hidden="true" />
+          <span>Ask the Surgeon</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: 68vh;
+    padding-top: calc(var(--header-height) + 4rem);
+    display: grid;
+    place-items: center;
+  }
+
+  .not-found__inner {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 1.15rem;
+  }
+
+  .not-found__title {
+    font-size: var(--text-4xl);
+  }
+
+  .not-found__lead {
+    color: var(--text-inverse-muted);
+    max-width: 48ch;
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-top: 0.5rem;
+  }
+</style>

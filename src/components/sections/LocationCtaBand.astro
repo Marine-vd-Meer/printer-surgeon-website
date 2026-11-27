@@ -1,0 +1,93 @@
+---
+import { BUSINESS } from '@/config/business';
+import { MapPin, ArrowRight, Wrench } from '@lucide/astro';
+---
+
+<section class="section section--navy-alt bg-tech-grid" aria-labelledby="location-cta-heading">
+  <div class="container">
+    <div class="cta-panel reveal">
+      <div class="cta-panel__content">
+        <span class="eyebrow">Menlo Park · Pretoria</span>
+        <h2 id="location-cta-heading" class="cta-panel__title">
+          Ready to bring your device in for diagnosis?
+        </h2>
+        <p class="cta-panel__address">
+          <MapPin size={18} class="cta-panel__pin" aria-hidden="true" />
+          <span>
+            {BUSINESS.location.streetAddress}, {BUSINESS.location.suburb}, {BUSINESS.location.city}
+            — <strong class="cta-panel__ox">{BUSINESS.location.entranceNote}</strong>
+          </span>
+        </p>
+      </div>
+
+      <div class="cta-panel__actions">
+        <a href="/book-a-repair" class="btn btn--primary btn--lg">
+          <Wrench size={18} aria-hidden="true" />
+          <span>Book a Repair</span>
+        </a>
+        <a
+          href={BUSINESS.location.googleMapsPlaceUrl || BUSINESS.location.googleMapsDirectionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--secondary btn--lg"
+        >
+          <span>Get Directions</span>
+          <ArrowRight size={17} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-panel {
+    background: linear-gradient(135deg, rgba(23, 54, 81, 0.92), rgba(9, 29, 50, 0.96));
+    border: 1px solid var(--border-dark-strong);
+    border-radius: var(--radius-xl);
+    padding: clamp(2rem, 4.5vw, 3.25rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.75rem;
+    box-shadow: var(--shadow-dark);
+  }
+
+  .cta-panel__content {
+    display: grid;
+    gap: 0.8rem;
+    max-width: 620px;
+  }
+
+  .cta-panel__title {
+    font-size: var(--text-3xl);
+    color: var(--text-inverse);
+  }
+
+  .cta-panel__address {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    color: var(--text-inverse-muted);
+    font-size: 1rem;
+  }
+
+  .cta-panel__pin {
+    color: var(--cyan-400);
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+  }
+
+  .cta-panel__ox {
+    color: #ff9bbd;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+  }
+
+  .cta-panel__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+</style>

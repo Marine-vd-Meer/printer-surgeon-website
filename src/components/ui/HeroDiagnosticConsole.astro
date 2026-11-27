@@ -1,0 +1,368 @@
+---
+/**
+ * Custom vector "Digital Hospital" Diagnostic Console for the Hero section.
+ * Zero heavy media downloads -> instant Largest Contentful Paint (LCP).
+ * Pure architectural SVG schematic inspired by Printer Surgeon | Workshop OS.
+ */
+import DiagnosticPulse from '@/components/ui/DiagnosticPulse.astro';
+---
+
+<div class="console" aria-hidden="true">
+  <!-- Top Telemetry Bar -->
+  <div class="console__bar">
+    <div class="console__title">
+      <span class="console__beacon animate-beacon"></span>
+      <span>DIAGNOSTIC BAY // MENLO PARK</span>
+    </div>
+    <span class="console__badge">PRECISION CARE</span>
+  </div>
+
+  <!-- Main Technical Schematic Frame -->
+  <div class="console__viewport">
+    <div class="console__scanline animate-scan"></div>
+
+    <!-- Corner Precision Reticles -->
+    <span class="console__corner console__corner--tl"></span>
+    <span class="console__corner console__corner--tr"></span>
+    <span class="console__corner console__corner--bl"></span>
+    <span class="console__corner console__corner--br"></span>
+
+    <svg
+      class="console__schematic"
+      width="460"
+      height="270"
+      viewBox="0 0 460 270"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <!-- Fine schematic grid -->
+      <g stroke="#56CFFF" stroke-opacity="0.09" stroke-width="1">
+        <line x1="20" y1="54" x2="440" y2="54" />
+        <line x1="20" y1="108" x2="440" y2="108" />
+        <line x1="20" y1="162" x2="440" y2="162" />
+        <line x1="20" y1="216" x2="440" y2="216" />
+        <line x1="92" y1="16" x2="92" y2="254" />
+        <line x1="184" y1="16" x2="184" y2="254" />
+        <line x1="276" y1="16" x2="276" y2="254" />
+        <line x1="368" y1="16" x2="368" y2="254" />
+      </g>
+
+      <!-- Circuit trace lines linking diagnostic nodes -->
+      <g stroke="#56CFFF" stroke-opacity="0.4" stroke-width="1.3" stroke-dasharray="4 4">
+        <path d="M98 70 H148 V98" />
+        <path d="M362 72 H316 V108" />
+        <path d="M96 196 H154 V178" />
+        <path d="M362 198 H312 V174" />
+      </g>
+
+      <!-- Precision Multifunction Printer Wireframe Blueprint -->
+      <!-- Upper Paper Input Tray -->
+      <path
+        d="M168 48 H292 L300 84 H160 L168 48 Z"
+        fill="#0D253E"
+        stroke="#56CFFF"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+      />
+      <line x1="182" y1="62" x2="278" y2="62" stroke="#56CFFF" stroke-opacity="0.45" stroke-width="1.3" />
+      <line x1="186" y1="72" x2="262" y2="72" stroke="#56CFFF" stroke-opacity="0.3" stroke-width="1.3" />
+
+      <!-- Main Chassis -->
+      <rect
+        x="126"
+        y="84"
+        width="208"
+        height="104"
+        rx="14"
+        fill="#132D46"
+        stroke="#56CFFF"
+        stroke-width="2"
+      />
+      <!-- Top Control Console Strip -->
+      <rect
+        x="144"
+        y="98"
+        width="172"
+        height="26"
+        rx="6"
+        fill="#091D32"
+        stroke="#56CFFF"
+        stroke-opacity="0.45"
+        stroke-width="1.2"
+      />
+      <!-- Mini ECG inside printer display -->
+      <path
+        d="M156 111 H174 L179 105 L184 118 L189 111 H206"
+        stroke="#56CFFF"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <!-- Status LEDs -->
+      <circle cx="272" cy="111" r="3.5" fill="#22C55E" />
+      <circle cx="286" cy="111" r="3.5" fill="#56CFFF" />
+      <circle cx="300" cy="111" r="3.5" fill="#E91E63" />
+
+      <!-- Internal Fuser / Feed Roller Diagnostic Bay -->
+      <rect
+        x="150"
+        y="134"
+        width="160"
+        height="36"
+        rx="5"
+        fill="#091D32"
+        stroke="#56CFFF"
+        stroke-opacity="0.35"
+        stroke-width="1.2"
+      />
+      <!-- Rollers -->
+      <circle cx="176" cy="152" r="9" stroke="#56CFFF" stroke-width="1.6" />
+      <circle cx="176" cy="152" r="3" fill="#56CFFF" />
+      <circle cx="230" cy="152" r="9" stroke="#E91E63" stroke-width="1.6" />
+      <circle cx="230" cy="152" r="3" fill="#E91E63" />
+      <circle cx="284" cy="152" r="9" stroke="#56CFFF" stroke-width="1.6" />
+      <circle cx="284" cy="152" r="3" fill="#56CFFF" />
+      <line x1="185" y1="152" x2="221" y2="152" stroke="#56CFFF" stroke-opacity="0.45" stroke-width="1.4" />
+      <line x1="239" y1="152" x2="275" y2="152" stroke="#56CFFF" stroke-opacity="0.45" stroke-width="1.4" />
+
+      <!-- Lower Output Tray + Precision Test Page -->
+      <path
+        d="M162 188 H298 L288 228 H172 L162 188 Z"
+        fill="#0E2640"
+        stroke="#56CFFF"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+      />
+      <line x1="184" y1="202" x2="276" y2="202" stroke="#B8CBDC" stroke-opacity="0.55" stroke-width="1.6" />
+      <line x1="188" y1="212" x2="254" y2="212" stroke="#56CFFF" stroke-opacity="0.65" stroke-width="1.6" />
+
+      <!-- Diagnostic Callout Chips -->
+      <!-- Top Left -->
+      <g>
+        <circle cx="148" cy="98" r="3.5" fill="#56CFFF" />
+        <rect x="20" y="56" width="84" height="28" rx="6" fill="#091D32" stroke="#56CFFF" stroke-opacity="0.42" />
+        <text x="62" y="74" text-anchor="middle" fill="#8BE0FF" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">FEED PATH</text>
+      </g>
+
+      <!-- Top Right -->
+      <g>
+        <circle cx="316" cy="108" r="3.5" fill="#E91E63" />
+        <rect x="356" y="58" width="84" height="28" rx="6" fill="#091D32" stroke="#E91E63" stroke-opacity="0.52" />
+        <text x="398" y="76" text-anchor="middle" fill="#FF9BBD" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">OPTICS / I/O</text>
+      </g>
+
+      <!-- Bottom Left -->
+      <g>
+        <circle cx="154" cy="178" r="3.5" fill="#22C55E" />
+        <rect x="20" y="182" width="84" height="28" rx="6" fill="#091D32" stroke="#22C55E" stroke-opacity="0.48" />
+        <text x="62" y="200" text-anchor="middle" fill="#86EFAC" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">LOGIC &amp; OS</text>
+      </g>
+
+      <!-- Bottom Right -->
+      <g>
+        <circle cx="312" cy="174" r="3.5" fill="#56CFFF" />
+        <rect x="356" y="184" width="84" height="28" rx="6" fill="#091D32" stroke="#56CFFF" stroke-opacity="0.42" />
+        <text x="398" y="202" text-anchor="middle" fill="#8BE0FF" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">CALIBRATION</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Live ECG Waveform Bar -->
+  <div class="console__ecg">
+    <div class="console__ecg-label">
+      <span>SYSTEM TELEMETRY</span>
+      <span class="console__ecg-status">REPAIR-FIRST PROTOCOL</span>
+    </div>
+    <DiagnosticPulse compact />
+  </div>
+
+  <!-- 4-Stage Workflow Strip -->
+  <div class="console__stages">
+    <div class="console__stage">
+      <span class="console__stage-num">01</span>
+      <span class="console__stage-name">Admission</span>
+    </div>
+    <div class="console__stage">
+      <span class="console__stage-num">02</span>
+      <span class="console__stage-name">Diagnosis</span>
+    </div>
+    <div class="console__stage">
+      <span class="console__stage-num">03</span>
+      <span class="console__stage-name">Treatment</span>
+    </div>
+    <div class="console__stage">
+      <span class="console__stage-num">04</span>
+      <span class="console__stage-name">Discharge</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .console {
+    position: relative;
+    background: linear-gradient(165deg, rgba(23, 54, 81, 0.88), rgba(9, 29, 50, 0.94));
+    border: 1px solid rgba(86, 207, 255, 0.3);
+    border-radius: var(--radius-xl);
+    padding: 1.15rem;
+    box-shadow:
+      0 24px 60px rgba(3, 10, 20, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    display: grid;
+    gap: 0.95rem;
+  }
+
+  .console__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(86, 207, 255, 0.14);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--text-inverse-muted);
+  }
+
+  .console__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .console__beacon {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--success-500);
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.75);
+    flex-shrink: 0;
+  }
+
+  .console__badge {
+    padding: 0.22rem 0.55rem;
+    border-radius: var(--radius-xs);
+    background: rgba(86, 207, 255, 0.12);
+    border: 1px solid rgba(86, 207, 255, 0.32);
+    color: var(--cyan-300);
+    font-weight: 600;
+  }
+
+  .console__viewport {
+    position: relative;
+    overflow: hidden;
+    contain: layout paint;
+    border-radius: var(--radius-md);
+    background: radial-gradient(circle at 50% 48%, rgba(23, 54, 81, 0.72), rgba(6, 19, 34, 0.94));
+    border: 1px solid rgba(86, 207, 255, 0.16);
+    padding: 0.5rem;
+  }
+
+  .console__scanline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 54px;
+    background: linear-gradient(
+      180deg,
+      rgba(86, 207, 255, 0) 0%,
+      rgba(86, 207, 255, 0.13) 50%,
+      rgba(86, 207, 255, 0) 100%
+    );
+    pointer-events: none;
+  }
+
+  .console__corner {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: var(--cyan-400);
+    border-style: solid;
+    opacity: 0.65;
+  }
+
+  .console__corner--tl {
+    top: 8px;
+    left: 8px;
+    border-width: 2px 0 0 2px;
+  }
+  .console__corner--tr {
+    top: 8px;
+    right: 8px;
+    border-width: 2px 2px 0 0;
+  }
+  .console__corner--bl {
+    bottom: 8px;
+    left: 8px;
+    border-width: 0 0 2px 2px;
+  }
+  .console__corner--br {
+    bottom: 8px;
+    right: 8px;
+    border-width: 0 2px 2px 0;
+  }
+
+  .console__schematic {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 460 / 270;
+  }
+
+  .console__ecg {
+    background: rgba(6, 19, 34, 0.72);
+    border: 1px solid rgba(86, 207, 255, 0.14);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 0.85rem 0.4rem;
+  }
+
+  .console__ecg-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    color: var(--text-inverse-subtle);
+    margin-bottom: 0.2rem;
+  }
+
+  .console__ecg-status {
+    color: var(--cyan-400);
+  }
+
+  .console__stages {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .console__stage {
+    background: rgba(9, 29, 50, 0.75);
+    border: 1px solid rgba(86, 207, 255, 0.15);
+    border-radius: var(--radius-sm);
+    padding: 0.55rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    text-align: center;
+  }
+
+  .console__stage-num {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--cyan-400);
+  }
+
+  .console__stage-name {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-inverse);
+  }
+
+  @media (max-width: 420px) {
+    .console__stages {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

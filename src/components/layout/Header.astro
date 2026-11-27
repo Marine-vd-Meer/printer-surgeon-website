@@ -1,0 +1,384 @@
+---
+import { PRIMARY_NAV } from '@/data/navigation';
+import BrandLogo from '@/components/ui/BrandLogo.astro';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+};
+
+// Keep Ask the Surgeon contextual on pages that host the form directly.
+const askHref =
+  currentPath === '/' || currentPath.startsWith('/services') || currentPath.startsWith('/contact')
+    ? '#ask-the-surgeon'
+    : '/contact#ask-the-surgeon';
+---
+
+<header class="site-header" data-site-header>
+  <div class="container site-header__inner">
+    <a href="/" class="site-header__brand">
+      <BrandLogo />
+      <span class="sr-only"> — Home</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <ul class="site-nav__list">
+        {PRIMARY_NAV.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['site-nav__link', isActive(item.href) && 'is-active']}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a href={askHref} class="site-header__ask">
+        <span class="site-header__ask-dot" aria-hidden="true"></span>
+        Ask the Surgeon
+      </a>
+      <a href="/book-a-repair" class="btn btn--primary btn--sm">Book a Repair</a>
+    </div>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+      data-menu-toggle
+    >
+      <span class="menu-toggle__bar"></span>
+      <span class="menu-toggle__bar"></span>
+      <span class="menu-toggle__bar"></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Drawer kept outside <header> so header backdrop-filter never clips position:fixed -->
+<div id="mobile-nav-drawer" class="mobile-drawer" hidden data-mobile-drawer>
+  <div class="container mobile-drawer__inner">
+    <nav aria-label="Mobile navigation">
+      <ul class="mobile-drawer__list">
+        {PRIMARY_NAV.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['mobile-drawer__link', isActive(item.href) && 'is-active']}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              data-mobile-link
+            >
+              <span>{item.label}</span>
+              <span class="mobile-drawer__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="mobile-drawer__ctas">
+      <a href="/book-a-repair" class="btn btn--primary btn--lg" data-mobile-link>
+        Book a Repair
+      </a>
+      <a href={askHref} class="btn btn--secondary btn--lg" data-mobile-link>
+        Ask the Surgeon
+      </a>
+    </div>
+
+    <p class="mobile-drawer__meta">
+      311 Lynnwood Road, Menlo Park, Pretoria · <strong>Entrance in Ox Street</strong>
+    </p>
+  </div>
+</div>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const toggleBtn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const drawer = document.querySelector<HTMLElement>('[data-mobile-drawer]');
+
+  const onScroll = () => {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 18);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    if (!toggleBtn || !drawer) return;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    toggleBtn.classList.toggle('is-open', open);
+    drawer.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setOpen(!isOpen);
+  });
+
+  drawer?.querySelectorAll('[data-mobile-link]').forEach((el) => {
+    el.addEventListener('click', () => setOpen(false));
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggleBtn?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggleBtn.focus();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1024 && toggleBtn?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+    }
+  });
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    z-index: 100;
+    height: var(--header-height);
+    background-color: rgba(9, 29, 50, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(86, 207, 255, 0.12);
+    transition:
+      background-color var(--duration-base) ease,
+      border-color var(--duration-base) ease,
+      box-shadow var(--duration-base) ease;
+  }
+
+  .site-header.is-scrolled {
+    background-color: rgba(6, 19, 34, 0.94);
+    border-bottom-color: rgba(86, 207, 255, 0.24);
+    box-shadow: 0 10px 30px rgba(3, 10, 20, 0.42);
+  }
+
+  .site-header__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .site-header__brand {
+    flex-shrink: 0;
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .site-nav__list {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .site-nav__link {
+    position: relative;
+    padding: 0.5rem 0.85rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-inverse-muted);
+    border-radius: var(--radius-sm);
+    transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+  }
+
+  .site-nav__link:hover,
+  .site-nav__link.is-active {
+    color: var(--text-inverse);
+    background-color: rgba(86, 207, 255, 0.08);
+  }
+
+  .site-nav__link.is-active::after {
+    content: '';
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.2rem;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--cyan-400);
+  }
+
+  .site-header__actions {
+    display: none;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .site-header__ask {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cyan-400);
+    padding: 0.45rem 0.65rem;
+    border-radius: var(--radius-sm);
+    transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+  }
+
+  .site-header__ask:hover {
+    background-color: rgba(86, 207, 255, 0.12);
+    color: var(--text-inverse);
+  }
+
+  .site-header__ask-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background-color: var(--magenta-500);
+    box-shadow: 0 0 8px rgba(233, 30, 99, 0.75);
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: rgba(23, 54, 81, 0.65);
+    border: 1px solid var(--border-dark-strong);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .menu-toggle__bar {
+    width: 20px;
+    height: 2px;
+    background-color: var(--text-inverse);
+    border-radius: 2px;
+    transition: transform var(--duration-base) var(--ease-out), opacity var(--duration-fast) ease;
+  }
+
+  .menu-toggle.is-open .menu-toggle__bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+    background-color: var(--cyan-400);
+  }
+
+  .menu-toggle.is-open .menu-toggle__bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle.is-open .menu-toggle__bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+    background-color: var(--cyan-400);
+  }
+
+  .mobile-drawer {
+    position: fixed;
+    top: var(--header-height);
+    inset-inline: 0;
+    bottom: 0;
+    height: calc(100dvh - var(--header-height));
+    z-index: 99;
+    background: linear-gradient(180deg, rgba(6, 19, 34, 0.98), rgba(9, 29, 50, 0.99));
+    overflow-y: auto;
+    border-top: 1px solid var(--border-dark-strong);
+    animation: drawerFade 220ms var(--ease-out);
+  }
+
+  .mobile-drawer[hidden] {
+    display: none;
+  }
+
+  @keyframes drawerFade {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .mobile-drawer__inner {
+    padding-block: 1.75rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .mobile-drawer__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .mobile-drawer__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.95rem 1.1rem;
+    border-radius: var(--radius-md);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-inverse);
+    border: 1px solid rgba(86, 207, 255, 0.12);
+    background: rgba(23, 54, 81, 0.32);
+  }
+
+  .mobile-drawer__link.is-active {
+    border-color: var(--cyan-400);
+    background: rgba(86, 207, 255, 0.14);
+    color: var(--cyan-300);
+  }
+
+  .mobile-drawer__arrow {
+    color: var(--cyan-400);
+  }
+
+  .mobile-drawer__ctas {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .mobile-drawer__meta {
+    font-size: var(--text-sm);
+    color: var(--text-inverse-muted);
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-dark);
+  }
+
+  .mobile-drawer__meta strong {
+    color: var(--cyan-400);
+  }
+
+  @media (min-width: 1024px) {
+    .site-nav,
+    .site-header__actions {
+      display: flex;
+    }
+
+    .menu-toggle,
+    .mobile-drawer {
+      display: none !important;
+    }
+  }
+</style>

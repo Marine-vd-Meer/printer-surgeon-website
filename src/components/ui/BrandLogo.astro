@@ -1,0 +1,70 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<span class:list={['brand-logo', compact && 'brand-logo--compact']}>
+  <span class="brand-logo__mark" aria-hidden="true">
+    <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" rx="14" fill="#132D46" />
+      <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#56CFFF" stroke-opacity="0.45" stroke-width="2" />
+      <path d="M20 21h24v8H20z" stroke="#56CFFF" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M16 29h32a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V33a4 4 0 0 1 4-4z" fill="#091D32" stroke="#56CFFF" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M17.5 37.5h7.5l3-6 4 12 3-6h11.5" stroke="#56CFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="46.5" cy="24.5" r="2.6" fill="#E91E63" />
+    </svg>
+  </span>
+  <span class="brand-logo__text">
+    <span class="brand-logo__name">PRINTER <strong>SURGEON</strong></span>
+    {!compact && <span class="brand-logo__sub">THE DIGITAL HOSPITAL</span>}
+  </span>
+</span>
+
+<style>
+  .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.72rem;
+    line-height: 1;
+  }
+
+  .brand-logo__mark {
+    display: inline-flex;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 12px rgba(86, 207, 255, 0.2));
+  }
+
+  .brand-logo__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+  }
+
+  .brand-logo__name {
+    font-family: var(--font-display);
+    font-size: 1.04rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--text-inverse);
+  }
+
+  .brand-logo__name strong {
+    font-weight: 700;
+    color: var(--cyan-400);
+  }
+
+  .brand-logo__sub {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    color: var(--text-inverse-muted);
+  }
+
+  .brand-logo--compact .brand-logo__mark svg {
+    width: 34px;
+    height: 34px;
+  }
+</style>

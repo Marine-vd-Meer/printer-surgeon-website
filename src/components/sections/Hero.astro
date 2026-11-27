@@ -1,0 +1,153 @@
+---
+import { BUSINESS } from '@/config/business';
+import HeroDiagnosticConsole from '@/components/ui/HeroDiagnosticConsole.astro';
+import DiagnosticPulse from '@/components/ui/DiagnosticPulse.astro';
+import { ArrowRight, MapPin, Wrench } from '@lucide/astro';
+---
+
+<section class="hero section--navy bg-tech-grid" aria-labelledby="hero-heading">
+  <div class="container hero__grid">
+    <!-- Left Column: Brand Copy & CTAs -->
+    <div class="hero__content">
+      <p class="eyebrow">Precision Repair. Professional Technology Care.</p>
+
+      <h1 id="hero-heading" class="hero__title">
+        Your technology deserves a <span class="hero__accent">second life.</span>
+      </h1>
+
+      <p class="hero__desc">
+        Professional printer repairs, servicing and IT support in Pretoria. Expert diagnosis,
+        careful workmanship and practical solutions for your technology.
+      </p>
+
+      <div class="hero__actions">
+        <a href="/book-a-repair" class="btn btn--primary btn--lg">
+          <Wrench size={18} aria-hidden="true" />
+          <span>Book a Repair</span>
+        </a>
+        <a href="/services" class="btn btn--secondary btn--lg">
+          <span>Explore Our Services</span>
+          <ArrowRight size={18} aria-hidden="true" />
+        </a>
+      </div>
+
+      <div class="hero__meta">
+        <div class="brand-scripture">
+          <span class="brand-scripture__dot" aria-hidden="true"></span>
+          <span>{BUSINESS.philosophy.toUpperCase()} · {BUSINESS.bibleReference.toUpperCase()}</span>
+        </div>
+
+        <a href="/contact" class="hero__location">
+          <MapPin size={15} aria-hidden="true" />
+          <span>
+            {BUSINESS.location.suburb}, {BUSINESS.location.city} &middot;{' '}
+            <strong>{BUSINESS.location.entranceNote}</strong>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Column: Futuristic Diagnostic Console Visual -->
+    <div class="hero__visual">
+      <HeroDiagnosticConsole />
+    </div>
+  </div>
+
+  <!-- Subtle full-width diagnostic pulse divider -->
+  <div class="hero__pulse-strip">
+    <div class="container">
+      <DiagnosticPulse />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-top: calc(var(--header-height) + clamp(2.75rem, 6vw, 4.75rem));
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: clamp(2.25rem, 5vw, 3.75rem);
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .hero__grid {
+      grid-template-columns: 1.08fr 0.92fr;
+    }
+
+    .hero__content {
+      padding-top: 0.75rem;
+    }
+  }
+
+  .hero__content {
+    display: grid;
+    gap: 1.35rem;
+  }
+
+  .hero__title {
+    font-size: var(--text-hero);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    color: var(--text-inverse);
+    text-transform: uppercase;
+  }
+
+  .hero__accent {
+    color: var(--cyan-400);
+    display: inline-block;
+  }
+
+  .hero__desc {
+    font-size: clamp(1.04rem, 1.4vw, 1.18rem);
+    line-height: 1.7;
+    color: var(--text-inverse-muted);
+    max-width: 56ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    padding-top: 0.35rem;
+  }
+
+  .hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    padding-top: 1.15rem;
+    margin-top: 0.45rem;
+    border-top: 1px solid rgba(86, 207, 255, 0.16);
+  }
+
+  .hero__location {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    color: var(--text-inverse-muted);
+    transition: color var(--duration-fast) ease;
+  }
+
+  .hero__location:hover {
+    color: var(--cyan-400);
+  }
+
+  .hero__location strong {
+    color: var(--cyan-300);
+    font-weight: 600;
+  }
+
+  .hero__pulse-strip {
+    margin-top: clamp(2rem, 4.5vw, 3.25rem);
+    opacity: 0.85;
+  }
+</style>

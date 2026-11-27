@@ -1,0 +1,238 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BUSINESS } from '@/config/business';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import LocationCtaBand from '@/components/sections/LocationCtaBand.astro';
+import { ShieldCheck, Wrench, Compass, HeartHandshake, Camera, Users, Building } from '@lucide/astro';
+
+const values = [
+  {
+    icon: Compass,
+    title: 'Precision',
+    description:
+      'Methodical investigation and attention to detail across every mechanical, electrical, hardware, and software fault.',
+  },
+  {
+    icon: HeartHandshake,
+    title: 'Care',
+    description:
+      'Every printer, laptop, and desktop entrusted to us is handled cleanly, respectfully, and responsibly.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Integrity',
+    description:
+      'Honest diagnostics, clear communication, and straightforward advice without unnecessary work or inflated claims.',
+  },
+  {
+    icon: Wrench,
+    title: 'Practical Workmanship',
+    description:
+      'Durable, sensible repair and maintenance solutions focused on restoring reliable everyday operation.',
+  },
+];
+---
+
+<BaseLayout
+  title="About Us | The Old Made New"
+  description="Learn about Printer Surgeon in Menlo Park, Pretoria — our philosophy 'The Old Made New' (2 Cor 5:17) and our commitment to precision printer repairs, servicing, and IT support."
+  canonicalPath="/about"
+>
+  <section class="page-hero bg-tech-grid">
+    <div class="container page-hero__inner">
+      <span class="eyebrow">About Printer Surgeon</span>
+      <h1 class="page-hero__title">
+        {BUSINESS.philosophy.toUpperCase()}
+      </h1>
+      <p class="about-scripture-ref">{BUSINESS.bibleReference.toUpperCase()}</p>
+      <p class="page-hero__lead">
+        Based in Menlo Park, Pretoria, Printer Surgeon is built around a straightforward
+        conviction: good technology deserves careful restoration rather than premature replacement.
+      </p>
+    </div>
+  </section>
+
+  <!-- Philosophy & Core Values -->
+  <section class="section section--light" aria-labelledby="values-heading">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Our Philosophy &amp; Values"
+        title="Reviving Printers and Technology With Precision"
+        lead="We combine structured diagnostics, practical engineering discipline, and genuine care for the equipment our customers rely on."
+        headingId="values-heading"
+      />
+
+      <div class="values-grid">
+        {values.map((item) => {
+          const Icon = item.icon;
+          return (
+            <article class="value-card reveal">
+              <span class="value-card__icon" aria-hidden="true">
+                <Icon size={22} />
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Authentic Story & Workshop Media Slots (Clearly Marked Dev Placeholders — Zero Fabrication) -->
+  <section class="section section--white" aria-labelledby="story-heading">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Workshop &amp; People"
+        title="Our Workshop in Menlo Park"
+        lead="Authentic story, team portraits, and workshop facility photography belong here. Nothing on this page is fabricated."
+        headingId="story-heading"
+      />
+
+      <div class="placeholder-grid">
+        <article class="dev-placeholder reveal">
+          <span class="dev-placeholder__tag">Development Placeholder — Founder&rsquo;s Story</span>
+          <h3>The Printer Surgeon Story</h3>
+          <p>
+            Space reserved for the founder&rsquo;s authentic narrative — how Printer Surgeon started,
+            what drives the repair-first mission, and why <em>The Old Made New (2 Cor 5:17)</em>
+            guides our work. Replace this block with verified copy before publishing to production.
+          </p>
+        </article>
+
+        <article class="dev-placeholder reveal">
+          <span class="dev-placeholder__tag">Development Placeholder — Workshop Facilities</span>
+          <div class="placeholder-icon-row">
+            <Building size={20} aria-hidden="true" />
+            <h3>Workshop Facilities &amp; Diagnostic Bench</h3>
+          </div>
+          <p>
+            Reserved for genuine photographs and descriptions of our Menlo Park diagnostic bench,
+            servicing workspace, and Ox Street reception entrance.
+          </p>
+        </article>
+
+        <article class="dev-placeholder reveal">
+          <span class="dev-placeholder__tag">Development Placeholder — Team Photography</span>
+          <div class="placeholder-icon-row">
+            <Users size={20} aria-hidden="true" />
+            <h3>Meet the Team</h3>
+          </div>
+          <p>
+            Reserved for real team photographs and verified roles supplied by Printer Surgeon. No
+            stock portraits or fabricated biographies will ever be used.
+          </p>
+        </article>
+
+        <article class="dev-placeholder reveal">
+          <span class="dev-placeholder__tag">Development Placeholder — Workshop Gallery</span>
+          <div class="placeholder-icon-row">
+            <Camera size={20} aria-hidden="true" />
+            <h3>Authentic Workshop Photography</h3>
+          </div>
+          <p>
+            Drop verified photographs into <code>src/assets/workshop/</code> so Astro generates
+            responsive WebP/AVIF assets automatically with descriptive alt text.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <LocationCtaBand />
+</BaseLayout>
+
+<style>
+  .about-scripture-ref {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--cyan-400);
+  }
+
+  .values-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .values-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .values-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .value-card {
+    background: var(--surface-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1.55rem 1.4rem;
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+
+  .value-card__icon {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-md);
+    background: var(--navy-900);
+    color: var(--cyan-400);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .value-card h3 {
+    font-size: 1.15rem;
+    color: var(--text-primary);
+  }
+
+  .value-card p {
+    font-size: 0.93rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  .placeholder-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .placeholder-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .placeholder-grid h3 {
+    font-size: 1.12rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .placeholder-grid p {
+    font-size: 0.93rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  .placeholder-icon-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--cyan-700);
+    margin-bottom: 0.35rem;
+  }
+
+  .placeholder-icon-row h3 {
+    margin: 0;
+    color: var(--text-primary);
+  }
+</style>

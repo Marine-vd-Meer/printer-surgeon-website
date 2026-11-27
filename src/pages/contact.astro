@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BUSINESS } from '@/config/business';
+import ContactCards from '@/components/ui/ContactCards.astro';
+import LazyMapCard from '@/components/interactive/LazyMapCard';
+import AskSurgeonSection from '@/components/sections/AskSurgeonSection.astro';
+
+const mapsUrl = BUSINESS.location.googleMapsPlaceUrl || BUSINESS.location.googleMapsDirectionsUrl;
+const embedUrl = import.meta.env.PUBLIC_GOOGLE_MAPS_EMBED_URL || '';
+---
+
+<BaseLayout
+  title="Contact Us | Menlo Park, Pretoria"
+  description="Contact Printer Surgeon at 311 Lynnwood Road, Menlo Park, Pretoria (Entrance in Ox Street). Get directions, direct contact options, or send a question via Ask the Surgeon."
+  canonicalPath="/contact"
+>
+  <section class="page-hero bg-tech-grid">
+    <div class="container page-hero__inner">
+      <span class="eyebrow">Menlo Park · Pretoria</span>
+      <h1 class="page-hero__title">Contact Printer Surgeon</h1>
+      <p class="page-hero__lead">
+        Visit our workshop at <strong>{BUSINESS.location.streetAddress}, {BUSINESS.location.suburb}, {BUSINESS.location.city}</strong> — please note our prominent <strong style="color: #ff9bbd;">{BUSINESS.location.entranceNote}</strong> — or send your technical question directly online.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Details & Prominent Entrance Callout -->
+  <section class="section section--light" aria-label="Workshop address and contact details">
+    <div class="container" style="display: grid; gap: clamp(2rem, 4vw, 3rem);">
+      <ContactCards />
+
+      <!-- Lightweight Click-to-Load Interactive Map Preview -->
+      <LazyMapCard
+        client:visible
+        streetAddress={BUSINESS.location.streetAddress}
+        suburb={BUSINESS.location.suburb}
+        city={BUSINESS.location.city}
+        country={BUSINESS.location.country}
+        entranceNote={BUSINESS.location.entranceNote}
+        directionsUrl={mapsUrl}
+        embedUrl={embedUrl}
+      />
+    </div>
+  </section>
+
+  <!-- Ask the Surgeon Form -->
+  <AskSurgeonSection headingId="contact-ask-heading" />
+</BaseLayout>

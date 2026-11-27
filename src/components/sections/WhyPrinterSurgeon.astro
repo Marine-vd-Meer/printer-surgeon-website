@@ -1,0 +1,239 @@
+---
+import { TRUST_PILLARS } from '@/data/process';
+import { BUSINESS } from '@/config/business';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { CircleCheck, Camera } from '@lucide/astro';
+---
+
+<section class="section section--white" aria-labelledby="why-heading">
+  <div class="container why-layout">
+    <!-- Left Column: Trust Pillars -->
+    <div>
+      <SectionHeading
+        eyebrow="Engineering Discipline"
+        title="Why Printer Surgeon?"
+        lead="No inflated promises or guesswork — just disciplined diagnosis, careful workmanship, and straightforward communication."
+        headingId="why-heading"
+      />
+
+      <ul class="pillars-grid">
+        {TRUST_PILLARS.map((pillar) => (
+          <li class="pillar reveal">
+            <div class="pillar__head">
+              <CircleCheck size={20} class="pillar__icon" aria-hidden="true" />
+              <h3 class="pillar__title">{pillar.title}</h3>
+            </div>
+            <p class="pillar__desc">{pillar.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Right Column: Philosophy Card + Authentic Workshop Photo Slot -->
+    <aside class="why-aside reveal">
+      <div class="workshop-frame">
+        <div class="workshop-frame__header">
+          <span>WORKSHOP // MENLO PARK, PRETORIA</span>
+          <span class="workshop-frame__pill">AUTHENTIC MEDIA</span>
+        </div>
+
+        <div class="workshop-frame__body">
+          <div class="workshop-frame__icon-ring" aria-hidden="true">
+            <Camera size={28} />
+          </div>
+          <h3>Authentic Workshop Photography Slot</h3>
+          <p>
+            Reserved for real photographs of the Printer Surgeon diagnostic bench, equipment, and
+            Ox Street workshop. Drop verified photos into <code>src/assets/workshop/</code> to
+            render automatic WebP/AVIF responsive images via <code>astro:assets</code>.
+          </p>
+          <span class="dev-placeholder__tag">Dev Placeholder — Supply Authentic Photos Before Launch</span>
+        </div>
+      </div>
+
+      <div class="philosophy-card">
+        <span class="eyebrow">Brand Philosophy</span>
+        <h3 class="philosophy-card__quote">{BUSINESS.philosophy}</h3>
+        <p class="philosophy-card__ref">{BUSINESS.bibleReference}</p>
+        <p class="philosophy-card__body">
+          We take pride in restoring reliable printers and computers rather than rushing usable
+          technology into landfill. Good engineering deserves careful restoration.
+        </p>
+        <a href="/about" class="philosophy-card__link">Read About Printer Surgeon →</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .why-layout {
+    display: grid;
+    gap: clamp(2.25rem, 5vw, 3.75rem);
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .why-layout {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+  }
+
+  .pillars-grid {
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  @media (min-width: 640px) {
+    .pillars-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .pillar {
+    padding: 1.35rem 1.3rem;
+    border-radius: var(--radius-md);
+    background: var(--surface-light);
+    border: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .pillar__head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .pillar__icon {
+    color: var(--cyan-700);
+    flex-shrink: 0;
+  }
+
+  .pillar__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .pillar__desc {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .why-aside {
+    display: grid;
+    gap: 1.35rem;
+  }
+
+  .workshop-frame {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1.5px dashed var(--border-light-strong);
+    background: var(--surface-light);
+  }
+
+  .workshop-frame__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--navy-900);
+    color: var(--text-inverse-muted);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+  }
+
+  .workshop-frame__pill {
+    color: var(--cyan-400);
+  }
+
+  .workshop-frame__body {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+  }
+
+  .workshop-frame__icon-ring {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--surface-tint);
+    border: 1px solid var(--border-light-strong);
+    color: var(--cyan-700);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .workshop-frame__body h3 {
+    font-size: 1.08rem;
+    color: var(--text-primary);
+  }
+
+  .workshop-frame__body p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    max-width: 38ch;
+  }
+
+  .workshop-frame__body code {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    background: rgba(9, 29, 50, 0.08);
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+  }
+
+  .philosophy-card {
+    background: linear-gradient(155deg, var(--navy-900), var(--navy-700));
+    color: var(--text-inverse);
+    border: 1px solid var(--border-dark-strong);
+    border-radius: var(--radius-lg);
+    padding: 1.8rem 1.65rem;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .philosophy-card :global(.eyebrow) {
+    color: var(--cyan-400);
+  }
+
+  .philosophy-card__quote {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--text-inverse);
+  }
+
+  .philosophy-card__ref {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--cyan-400);
+  }
+
+  .philosophy-card__body {
+    font-size: 0.94rem;
+    color: var(--text-inverse-muted);
+    line-height: 1.65;
+  }
+
+  .philosophy-card__link {
+    margin-top: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--cyan-300);
+    width: fit-content;
+  }
+
+  .philosophy-card__link:hover {
+    text-decoration: underline;
+  }
+</style>

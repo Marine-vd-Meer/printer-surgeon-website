@@ -1,0 +1,157 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BUSINESS, getFullAddress } from '@/config/business';
+
+const address = getFullAddress();
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="How Printer Surgeon collects, uses, protects, and retains personal information submitted through our website enquiry forms in South Africa."
+  canonicalPath="/privacy-policy"
+>
+  <section class="page-hero bg-tech-grid">
+    <div class="container page-hero__inner">
+      <span class="eyebrow">Privacy &amp; Data Handling</span>
+      <h1 class="page-hero__title">Privacy Policy</h1>
+      <p class="page-hero__lead">
+        How {BUSINESS.name} collects, uses, protects, and retains personal information submitted
+        through this website. Last updated: {BUSINESS.privacy.lastUpdated}.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container container--narrow prose">
+      <div class="dev-placeholder" style="margin-bottom: 2rem;">
+        <span class="dev-placeholder__tag">Review Notice Before Publishing</span>
+        <p style="font-size: 0.9rem; margin: 0;">
+          This policy is drafted thoughtfully with South Africa&rsquo;s Protection of Personal
+          Information Act (POPIA) principles in mind. Please have your business legal advisor or
+          Information Officer review and confirm all details (including your registered entity name
+          and Information Officer contact email in <code>src/config/business.ts</code>) before
+          claiming formal regulatory compliance.
+        </p>
+      </div>
+
+      <h2>1. Who We Are</h2>
+      <p>
+        This website is operated by <strong>{BUSINESS.legalName}</strong>, located at{' '}
+        {address} ({BUSINESS.location.entranceNote}). We provide printer repairs, printer
+        servicing, computer and laptop repairs, and IT support in Pretoria, South Africa.
+      </p>
+
+      <h2>2. Information We Collect</h2>
+      <p>
+        We collect only the personal information that you voluntarily provide when submitting an
+        enquiry through our <strong>Ask the Surgeon</strong> or <strong>Book a Repair</strong> forms:
+      </p>
+      <ul>
+        <li>Full name</li>
+        <li>Email address</li>
+        <li>Contact number (optional on Ask the Surgeon; required on Book a Repair)</li>
+        <li>Device category, make and model, subject, and your question or fault description</li>
+      </ul>
+      <p>
+        We do not require customer accounts, we do not run invasive advertising trackers, and this
+        public website does not expose our internal Workshop OS job database.
+      </p>
+
+      <h2>3. How We Use Your Information</h2>
+      <p>We process the details you submit strictly to:</p>
+      <ul>
+        <li>Read, understand, and respond to your technical question or repair enquiry;</li>
+        <li>Send you an automated acknowledgement email confirming that your enquiry was submitted;</li>
+        <li>Protect our enquiry forms from spam, abuse, and automated attacks (such as temporary IP-based rate limiting and spam verification checks).</li>
+      </ul>
+      <p>
+        We do not sell, rent, or trade your personal information to third parties for marketing.
+      </p>
+
+      <h2>4. Third-Party Infrastructure Providers</h2>
+      <p>To operate this website securely and reliably, we rely on trusted infrastructure providers:</p>
+      <ul>
+        <li>
+          <strong>Vercel</strong> — Website hosting and secure server-side API execution over HTTPS.
+        </li>
+        <li>
+          <strong>Resend</strong> — Transactional email delivery to forward your enquiry to our
+          business inbox and send your confirmation email.
+        </li>
+        <li>
+          <strong>Cloudflare Turnstile</strong> (when enabled) — Automated bot and spam protection
+          on enquiry forms.
+        </li>
+        <li>
+          <strong>Google Maps</strong> — Only loaded on the Contact page if you explicitly click
+          &ldquo;Load Interactive Map&rdquo; or open our external directions link.
+        </li>
+      </ul>
+
+      <h2>5. Security &amp; Data Retention</h2>
+      <p>
+        Form submissions are transmitted over HTTPS, validated on the server, and protected against
+        header injection and unauthorized access. {BUSINESS.privacy.enquiryRetentionStatement}
+      </p>
+
+      <h2>6. Your Rights Under POPIA Principles</h2>
+      <p>
+        In line with South African privacy principles, you may contact us to request access to the
+        personal information we hold about you from website enquiries, ask us to correct inaccurate
+        details, or request deletion where retention is no longer required by law.
+      </p>
+
+      <h2>7. Privacy Contact</h2>
+      <p>
+        For privacy or data-handling requests, please contact {BUSINESS.name} at {address} ({BUSINESS.location.entranceNote})
+        {BUSINESS.privacy.informationOfficerEmail || BUSINESS.contact.publicEmail ? (
+          <>
+            {' '}or email{' '}
+            <a href={`mailto:${BUSINESS.privacy.informationOfficerEmail || BUSINESS.contact.publicEmail}`}>
+              {BUSINESS.privacy.informationOfficerEmail || BUSINESS.contact.publicEmail}
+            </a>
+          </>
+        ) : (
+          <> or reach us via our <a href="/contact">Contact page</a> (Information Officer email to be added in <code>src/config/business.ts</code>)</>
+        )}.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .prose h2 {
+    color: var(--text-primary);
+    font-size: 1.4rem;
+    margin-top: 2.1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .prose h2:first-of-type {
+    margin-top: 0;
+  }
+
+  .prose p {
+    margin-bottom: 1rem;
+  }
+
+  .prose ul {
+    list-style: disc;
+    padding-left: 1.35rem;
+    margin-bottom: 1.15rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .prose a {
+    color: var(--cyan-700);
+    text-decoration: underline;
+    font-weight: 500;
+  }
+</style>

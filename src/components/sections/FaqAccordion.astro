@@ -1,0 +1,115 @@
+---
+import type { FaqItem } from '@/data/faq';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { ChevronDown } from '@lucide/astro';
+
+interface Props {
+  items: FaqItem[];
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  surface?: 'light' | 'white';
+}
+
+const {
+  items,
+  eyebrow = 'Common Questions',
+  title = 'Frequently Asked Questions',
+  lead = 'Straightforward answers about our printer repairs, servicing, IT support, and Menlo Park workshop.',
+  surface = 'light',
+} = Astro.props;
+---
+
+<section
+  class:list={['section', surface === 'white' ? 'section--white' : 'section--light']}
+  aria-labelledby="faq-heading"
+>
+  <div class="container container--narrow">
+    <SectionHeading
+      eyebrow={eyebrow}
+      title={title}
+      lead={lead}
+      align="center"
+      headingId="faq-heading"
+    />
+
+    <div class="faq-list">
+      {items.map((item, index) => (
+        <details class="faq-item reveal" open={index === 0}>
+          <summary class="faq-item__summary">
+            <span class="faq-item__q">{item.question}</span>
+            <span class="faq-item__icon" aria-hidden="true">
+              <ChevronDown size={20} />
+            </span>
+          </summary>
+          <div class="faq-item__body">
+            <p>{item.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-list {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .faq-item {
+    background: var(--surface-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--duration-fast) ease;
+  }
+
+  .faq-item[open] {
+    border-color: var(--cyan-500);
+  }
+
+  .faq-item__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 1.35rem;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .faq-item__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--surface-light);
+    color: var(--cyan-700);
+    flex-shrink: 0;
+    transition: transform var(--duration-base) var(--ease-out), background-color var(--duration-fast) ease;
+  }
+
+  .faq-item[open] .faq-item__icon {
+    transform: rotate(180deg);
+    background: var(--navy-900);
+    color: var(--cyan-400);
+  }
+
+  .faq-item__body {
+    padding: 0 1.35rem 1.3rem;
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    line-height: 1.7;
+  }
+</style>

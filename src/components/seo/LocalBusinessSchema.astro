@@ -1,0 +1,44 @@
+---
+import { BUSINESS } from '@/config/business';
+
+/**
+ * LocalBusiness structured data (Schema.org JSON-LD).
+ * Emits ONLY verified business properties from src/config/business.ts.
+ * Null/unconfirmed fields (e.g. telephone, hours) are cleanly omitted until verified.
+ */
+const openingHoursSpecification = BUSINESS.hours
+  .filter((entry) => entry.opens && entry.closes && entry.schemaDays.length > 0)
+  .map((entry) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: entry.schemaDays,
+    opens: entry.opens,
+    closes: entry.closes,
+  }));
+
+const schema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: BUSINESS.name,
+  description: BUSINESS.shortDescription,
+  slogan: BUSINESS.slogan,
+  url: BUSINESS.siteUrl,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${BUSINESS.location.streetAddress} (${BUSINESS.location.entranceNote})`,
+    addressLocality: `${BUSINESS.location.suburb}, ${BUSINESS.location.city}`,
+    addressRegion: BUSINESS.location.province,
+    ...(BUSINESS.location.postalCode ? { postalCode: BUSINESS.location.postalCode } : {}),
+    addressCountry: BUSINESS.location.countryCode,
+  },
+  areaServed: BUSINESS.location.serviceArea.map((area) => ({
+    '@type': 'Place',
+    name: `${area}, South Africa`,
+  })),
+  hasMap: BUSINESS.location.googleMapsPlaceUrl || BUSINESS.location.googleMapsDirectionsUrl,
+  ...(BUSINESS.contact.phoneHref ? { telephone: BUSINESS.contact.phoneHref } : {}),
+  ...(BUSINESS.contact.publicEmail ? { email: BUSINESS.contact.publicEmail } : {}),
+  ...(openingHoursSpecification.length > 0 ? { openingHoursSpecification } : {}),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

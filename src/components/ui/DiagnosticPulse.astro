@@ -1,0 +1,70 @@
+---
+interface Props {
+  compact?: boolean;
+  class?: string;
+}
+
+const { compact = false, class: className = '' } = Astro.props;
+---
+
+<div class:list={['diagnostic-pulse', compact && 'diagnostic-pulse--compact', className]} aria-hidden="true">
+  <svg
+    viewBox="0 0 600 64"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    preserveAspectRatio="none"
+  >
+    <!-- Crisp static heartbeat waveform (zero main-thread paint overhead) -->
+    <path
+      d="M0 36 H145 L162 36 L174 26 L186 36 H215 L228 45 L244 8 L260 56 L274 36 H305 L318 28 L332 36 H455 L468 36 L478 29 L488 36 H600"
+      stroke="url(#ecg-grad)"
+      stroke-width="2.1"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <defs>
+      <linearGradient id="ecg-grad" x1="0" y1="36" x2="600" y2="36" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#56CFFF" stop-opacity="0.18" />
+        <stop offset="40%" stop-color="#56CFFF" stop-opacity="0.95" />
+        <stop offset="52%" stop-color="#E91E63" stop-opacity="0.95" />
+        <stop offset="68%" stop-color="#56CFFF" stop-opacity="0.95" />
+        <stop offset="100%" stop-color="#56CFFF" stop-opacity="0.18" />
+      </linearGradient>
+    </defs>
+  </svg>
+  <!-- GPU-composited transform-only diagnostic sweep overlay (0ms main-thread layout/paint) -->
+  <span class="diagnostic-pulse__sweep animate-ecg-sweep"></span>
+</div>
+
+<style>
+  .diagnostic-pulse {
+    position: relative;
+    width: 100%;
+    height: 44px;
+    overflow: hidden;
+    contain: strict;
+  }
+
+  .diagnostic-pulse--compact {
+    height: 30px;
+  }
+
+  .diagnostic-pulse svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .diagnostic-pulse__sweep {
+    position: absolute;
+    inset: 0;
+    width: 34%;
+    background: linear-gradient(
+      90deg,
+      rgba(9, 29, 50, 0) 0%,
+      rgba(86, 207, 255, 0.24) 50%,
+      rgba(9, 29, 50, 0) 100%
+    );
+    pointer-events: none;
+    will-change: transform;
+  }
+</style>

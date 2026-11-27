@@ -1,0 +1,350 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SERVICES } from '@/data/services';
+import AskSurgeonSection from '@/components/sections/AskSurgeonSection.astro';
+import LocationCtaBand from '@/components/sections/LocationCtaBand.astro';
+import {
+  Printer,
+  Wrench,
+  Laptop,
+  Network,
+  CircleCheck,
+  ArrowRight,
+  Stethoscope,
+} from '@lucide/astro';
+
+const iconMap = {
+  printer: Printer,
+  wrench: Wrench,
+  laptop: Laptop,
+  network: Network,
+};
+---
+
+<BaseLayout
+  title="Printer Repairs, Servicing & IT Support in Pretoria"
+  description="Detailed printer repairs, preventative printer servicing, computer & laptop repairs, and IT support in Menlo Park, Lynnwood, and across Pretoria."
+  canonicalPath="/services"
+>
+  <section class="page-hero bg-tech-grid">
+    <div class="container page-hero__inner">
+      <span class="eyebrow">Menlo Park · Lynnwood · Pretoria</span>
+      <h1 class="page-hero__title">Specialist Repair &amp; IT Support Services</h1>
+      <p class="page-hero__lead">
+        Whether your office printer has developed a mechanical fault, requires preventative
+        maintenance, or your computer needs troubleshooting, Printer Surgeon provides careful
+        diagnosis and practical workmanship.
+      </p>
+
+      <nav class="jump-pills" aria-label="Service sections">
+        {SERVICES.map((service) => (
+          <a href={`#${service.id}`} class="jump-pill">{service.title}</a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  {SERVICES.map((service, index) => {
+    const Icon = iconMap[service.icon];
+    const isLight = index % 2 === 0;
+    const isReversed = index % 2 === 1;
+
+    return (
+      <section
+        id={service.id}
+        class:list={[
+          'section',
+          isLight ? 'section--light' : 'section--navy-alt bg-tech-grid',
+        ]}
+        aria-labelledby={`${service.id}-heading`}
+      >
+        <div class:list={['container service-detail', isReversed && 'service-detail--reversed']}>
+          <!-- Copy Column -->
+          <div class="service-detail__content reveal">
+            <span class="eyebrow">{service.code}</span>
+            <h2 id={`${service.id}-heading`} class="service-detail__title">{service.title}</h2>
+            <p class="service-detail__lead">{service.detailedIntro}</p>
+
+            <h3 class="service-detail__subhead">What we assist with</h3>
+            <ul class="service-cap-list">
+              {service.capabilities.map((cap) => (
+                <li>
+                  <CircleCheck size={18} class="service-cap-list__icon" aria-hidden="true" />
+                  <span>{cap}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="service-detail__actions">
+              <a
+                href={`/book-a-repair?category=${encodeURIComponent(service.enquiryCategory)}`}
+                class:list={['btn', isLight ? 'btn--navy' : 'btn--primary']}
+              >
+                <span>Enquire About {service.title}</span>
+                <ArrowRight size={17} aria-hidden="true" />
+              </a>
+              <a
+                href="#ask-the-surgeon"
+                class:list={['btn', isLight ? 'btn--outline-dark' : 'btn--secondary']}
+              >
+                <Stethoscope size={17} aria-hidden="true" />
+                <span>Ask the Surgeon</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Diagnostic Schematic Card Column -->
+          <div class="service-detail__visual reveal">
+            <div class:list={['diag-panel', isLight ? 'diag-panel--light' : 'diag-panel--dark']}>
+              <div class="diag-panel__bar">
+                <span>{service.code}</span>
+                <span class="diag-panel__status">DIAGNOSTIC READY</span>
+              </div>
+
+              <div class="diag-panel__center">
+                <div class="diag-panel__icon-wrap" aria-hidden="true">
+                  <Icon size={40} />
+                </div>
+                <p class="diag-panel__summary">{service.shortDescription}</p>
+                <div class="diag-panel__tags">
+                  {service.capabilities.slice(0, 3).map((tag) => (
+                    <span class="diag-panel__tag">{tag}</span>
+                  ))}
+                </div>
+              </div>
+
+              <div class="diag-panel__foot">
+                <span>Menlo Park Workshop · Pretoria</span>
+                <span>Repair-First Standard</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <AskSurgeonSection />
+  <LocationCtaBand />
+</BaseLayout>
+
+<style>
+  .jump-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.5rem;
+  }
+
+  .jump-pill {
+    padding: 0.48rem 0.9rem;
+    border-radius: var(--radius-full);
+    background: rgba(23, 54, 81, 0.72);
+    border: 1px solid rgba(86, 207, 255, 0.3);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--cyan-300);
+    transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+  }
+
+  .jump-pill:hover {
+    background: var(--cyan-400);
+    color: var(--navy-950);
+  }
+
+  .service-detail {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3.75rem);
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .service-detail {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+
+    .service-detail--reversed .service-detail__content {
+      order: 2;
+    }
+
+    .service-detail--reversed .service-detail__visual {
+      order: 1;
+    }
+  }
+
+  .service-detail__content {
+    display: grid;
+    gap: 1.05rem;
+  }
+
+  .service-detail__title {
+    font-size: var(--text-3xl);
+  }
+
+  .service-detail__lead {
+    font-size: 1.05rem;
+    line-height: 1.72;
+    color: var(--text-secondary);
+    max-width: 60ch;
+  }
+
+  .section--navy-alt .service-detail__lead {
+    color: var(--text-inverse-muted);
+  }
+
+  .service-detail__subhead {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cyan-700);
+    margin-top: 0.4rem;
+  }
+
+  .section--navy-alt .service-detail__subhead {
+    color: var(--cyan-400);
+  }
+
+  .service-cap-list {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  @media (min-width: 560px) {
+    .service-cap-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .service-cap-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 500;
+    font-size: 0.96rem;
+  }
+
+  .service-cap-list__icon {
+    color: var(--cyan-700);
+    flex-shrink: 0;
+  }
+
+  .section--navy-alt .service-cap-list__icon {
+    color: var(--cyan-400);
+  }
+
+  .service-detail__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 0.65rem;
+  }
+
+  .diag-panel {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 1px solid var(--border-light-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .diag-panel--light {
+    background: var(--surface-white);
+    color: var(--text-primary);
+  }
+
+  .diag-panel--dark {
+    background: rgba(9, 29, 50, 0.85);
+    border-color: var(--border-dark-strong);
+    color: var(--text-inverse);
+    box-shadow: var(--shadow-dark);
+  }
+
+  .diag-panel__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.85rem 1.2rem;
+    background: var(--navy-900);
+    color: var(--text-inverse-muted);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid rgba(86, 207, 255, 0.16);
+  }
+
+  .diag-panel__status {
+    color: var(--cyan-400);
+  }
+
+  .diag-panel__center {
+    padding: clamp(2rem, 4vw, 2.75rem) 1.5rem;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 1.1rem;
+  }
+
+  .diag-panel__icon-wrap {
+    width: 82px;
+    height: 82px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(145deg, var(--navy-900), var(--navy-700));
+    border: 1.5px solid rgba(86, 207, 255, 0.42);
+    color: var(--cyan-400);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 30px rgba(9, 29, 50, 0.2);
+  }
+
+  .diag-panel__summary {
+    font-size: 0.96rem;
+    max-width: 38ch;
+    color: var(--text-secondary);
+  }
+
+  .diag-panel--dark .diag-panel__summary {
+    color: var(--text-inverse-muted);
+  }
+
+  .diag-panel__tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+
+  .diag-panel__tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.28rem 0.6rem;
+    border-radius: var(--radius-full);
+    background: var(--surface-tint);
+    color: var(--cyan-800);
+    border: 1px solid var(--border-light-strong);
+  }
+
+  .diag-panel--dark .diag-panel__tag {
+    background: rgba(86, 207, 255, 0.12);
+    color: var(--cyan-300);
+    border-color: rgba(86, 207, 255, 0.26);
+  }
+
+  .diag-panel__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.8rem 1.2rem;
+    border-top: 1px solid var(--border-light);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+
+  .diag-panel--dark .diag-panel__foot {
+    border-top-color: rgba(86, 207, 255, 0.14);
+    color: var(--text-inverse-subtle);
+  }
+</style>

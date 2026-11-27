@@ -1,0 +1,144 @@
+---
+import AskTheSurgeonForm from '@/components/forms/AskTheSurgeonForm';
+import type { DeviceCategory } from '@/lib/validation/enquirySchemas';
+import { Stethoscope, MessageSquareText, ShieldCheck, MailCheck } from '@lucide/astro';
+
+interface Props {
+  defaultCategory?: DeviceCategory;
+  headingId?: string;
+}
+
+const { defaultCategory = 'Printer', headingId = 'ask-surgeon-heading' } = Astro.props;
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+---
+
+<section id="ask-the-surgeon" class="section section--navy bg-tech-grid" aria-labelledby={headingId}>
+  <div class="container ask-layout">
+    <!-- Left Diagnostic Context Panel -->
+    <div class="ask-intro">
+      <span class="eyebrow">Signature Interactive Desk</span>
+      <h2 id={headingId} class="ask-intro__title">ASK THE SURGEON</h2>
+      <p class="ask-intro__sub">Not sure what&rsquo;s wrong? Let&rsquo;s investigate.</p>
+
+      <p class="ask-intro__desc">
+        Whether your printer is displaying an unfamiliar error code, feeding pages skew, refusing to
+        connect on your office network, or your laptop needs troubleshooting — send your question
+        directly to Printer Surgeon right here.
+      </p>
+
+      <ul class="ask-highlights">
+        <li>
+          <Stethoscope size={19} class="ask-highlights__icon" aria-hidden="true" />
+          <div>
+            <strong>Practical technical guidance</strong>
+            <p>Ask about printers, servicing, laptops, desktop computers, or IT support.</p>
+          </div>
+        </li>
+        <li>
+          <MessageSquareText size={19} class="ask-highlights__icon" aria-hidden="true" />
+          <div>
+            <strong>Direct website submission</strong>
+            <p>No account required and no default email app popups — everything submits seamlessly here.</p>
+          </div>
+        </li>
+        <li>
+          <MailCheck size={19} class="ask-highlights__icon" aria-hidden="true" />
+          <div>
+            <strong>Email confirmation</strong>
+            <p>Once accepted by our email server, you receive a confirmation copy with our details.</p>
+          </div>
+        </li>
+        <li>
+          <ShieldCheck size={19} class="ask-highlights__icon" aria-hidden="true" />
+          <div>
+            <strong>Protected &amp; private</strong>
+            <p>Validated server-side with spam protection and used only to respond to your enquiry.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Right Interactive React Island -->
+    <div class="ask-form-wrap">
+      <AskTheSurgeonForm
+        client:visible
+        defaultCategory={defaultCategory}
+        turnstileSiteKey={turnstileSiteKey}
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .ask-layout {
+    display: grid;
+    gap: clamp(2rem, 4.5vw, 3.5rem);
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .ask-layout {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+  }
+
+  .ask-intro {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .ask-intro__title {
+    font-size: var(--text-4xl);
+    color: var(--text-inverse);
+    letter-spacing: -0.02em;
+  }
+
+  .ask-intro__sub {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 500;
+    color: var(--cyan-400);
+  }
+
+  .ask-intro__desc {
+    font-size: 1rem;
+    color: var(--text-inverse-muted);
+    line-height: 1.7;
+    max-width: 52ch;
+  }
+
+  .ask-highlights {
+    margin-top: 0.75rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .ask-highlights li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.95rem 1rem;
+    border-radius: var(--radius-md);
+    background: rgba(23, 54, 81, 0.5);
+    border: 1px solid rgba(86, 207, 255, 0.14);
+  }
+
+  .ask-highlights__icon {
+    color: var(--cyan-400);
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .ask-highlights strong {
+    display: block;
+    color: var(--text-inverse);
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .ask-highlights p {
+    font-size: 0.86rem;
+    color: var(--text-inverse-muted);
+    line-height: 1.55;
+  }
+</style>

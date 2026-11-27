@@ -1,0 +1,194 @@
+---
+import { TREATMENT_STAGES } from '@/data/process';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { ClipboardList, ScanSearch, Wrench, ShieldCheck, ArrowRight } from '@lucide/astro';
+
+const iconMap = {
+  clipboard: ClipboardList,
+  search: ScanSearch,
+  wrench: Wrench,
+  check: ShieldCheck,
+};
+---
+
+<section class="section section--navy-alt bg-tech-grid" aria-labelledby="treatment-heading">
+  <div class="container">
+    <SectionHeading
+      eyebrow="Workshop Protocol"
+      title="THE TREATMENT PROCESS"
+      lead="Every device follows a clear, disciplined four-stage clinical workflow from intake to verified discharge."
+      align="center"
+      headingId="treatment-heading"
+    />
+
+    <ol class="timeline">
+      {TREATMENT_STAGES.map((stage, idx) => {
+        const Icon = iconMap[stage.icon];
+        return (
+          <li class="timeline__item reveal">
+            <div class="timeline__rail" aria-hidden="true">
+              <div class="timeline__node">
+                <Icon size={22} />
+              </div>
+              {idx < TREATMENT_STAGES.length - 1 && <span class="timeline__connector"></span>}
+            </div>
+
+            <div class="timeline__card">
+              <div class="timeline__meta">
+                <span class="timeline__number">{stage.number}</span>
+                <span class="timeline__tag">{stage.tag}</span>
+              </div>
+              <h3 class="timeline__title">{stage.number} — {stage.title}</h3>
+              <p class="timeline__desc">{stage.description}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+
+    <div class="timeline-footer">
+      <a href="/how-it-works" class="btn btn--secondary">
+        <span>See the Full 8-Step Customer Journey</span>
+        <ArrowRight size={17} aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .timeline {
+    display: grid;
+    gap: 1.5rem;
+    position: relative;
+  }
+
+  .timeline__item {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 1.15rem;
+    align-items: stretch;
+  }
+
+  .timeline__rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .timeline__node {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--navy-900);
+    border: 2px solid var(--cyan-400);
+    color: var(--cyan-400);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 22px rgba(86, 207, 255, 0.25);
+    z-index: 2;
+  }
+
+  .timeline__connector {
+    width: 2px;
+    flex-grow: 1;
+    margin-block: 0.45rem;
+    background: linear-gradient(180deg, var(--cyan-400), rgba(86, 207, 255, 0.2));
+  }
+
+  .timeline__card {
+    background: rgba(23, 54, 81, 0.78);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-lg);
+    padding: 1.45rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    transition: border-color var(--duration-base) ease, transform var(--duration-base) var(--ease-out);
+  }
+
+  .timeline__item:hover .timeline__card {
+    border-color: rgba(86, 207, 255, 0.45);
+    transform: translateY(-3px);
+  }
+
+  .timeline__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+  }
+
+  .timeline__number {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--cyan-400);
+  }
+
+  .timeline__tag {
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    color: var(--text-inverse-subtle);
+  }
+
+  .timeline__title {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--text-inverse);
+  }
+
+  .timeline__desc {
+    font-size: 0.94rem;
+    color: var(--text-inverse-muted);
+    line-height: 1.65;
+  }
+
+  /* Horizontal connected layout on desktop */
+  @media (min-width: 960px) {
+    .timeline {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .timeline__item {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+      gap: 1.25rem;
+    }
+
+    .timeline__rail {
+      flex-direction: row;
+      align-items: center;
+      position: relative;
+    }
+
+    .timeline__connector {
+      width: auto;
+      height: 2px;
+      flex-grow: 1;
+      margin-block: 0;
+      margin-left: 0.65rem;
+      margin-right: -1.35rem;
+      background: linear-gradient(
+        90deg,
+        var(--cyan-400) 0%,
+        rgba(86, 207, 255, 0.45) 65%,
+        var(--magenta-500) 100%
+      );
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .timeline__connector {
+      animation: none;
+    }
+  }
+
+  .timeline-footer {
+    margin-top: clamp(2.25rem, 4vw, 3rem);
+    display: flex;
+    justify-content: center;
+  }
+</style>

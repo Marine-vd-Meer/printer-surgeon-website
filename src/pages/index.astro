@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/sections/Hero.astro';
+import ServicesPreview from '@/components/sections/ServicesPreview.astro';
+import TreatmentProcess from '@/components/sections/TreatmentProcess.astro';
+import WhyPrinterSurgeon from '@/components/sections/WhyPrinterSurgeon.astro';
+import AskSurgeonSection from '@/components/sections/AskSurgeonSection.astro';
+import FaqAccordion from '@/components/sections/FaqAccordion.astro';
+import LocationCtaBand from '@/components/sections/LocationCtaBand.astro';
+import { FAQ_ITEMS } from '@/data/faq';
+---
+
+<BaseLayout
+  title="Printer Surgeon | Printer Repairs, Servicing & IT Support in Pretoria"
+  description="Professional printer repairs, printer servicing, computer & laptop repairs, and IT support in Menlo Park, Pretoria. Reviving Printers with Precision."
+  canonicalPath="/"
+>
+  <Hero />
+  <ServicesPreview />
+  <TreatmentProcess />
+  <WhyPrinterSurgeon />
+  <AskSurgeonSection />
+  <FaqAccordion items={FAQ_ITEMS} />
+  <LocationCtaBand />
+</BaseLayout>

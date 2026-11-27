@@ -1,0 +1,114 @@
+/**
+ * Lightweight, GPU-friendly CSS animations for Printer Surgeon.
+ * Fully respects `prefers-reduced-motion: reduce`.
+ */
+
+/* GPU-composited ECG telemetry sweep (transform-only: zero main-thread paint cost) */
+@keyframes ecgSweep {
+  0% {
+    transform: translate3d(-110%, 0, 0);
+  }
+  100% {
+    transform: translate3d(320%, 0, 0);
+  }
+}
+
+/* Diagnostic Scanner Bar */
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(340%);
+    opacity: 0;
+  }
+}
+
+/* Status Telemetry Pulse */
+@keyframes statusBeacon {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.45;
+  }
+}
+
+/* Timeline Energy Pulse */
+@keyframes timelineFlow {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Loading Spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-ecg-sweep {
+  animation: ecgSweep 3.8s linear infinite;
+}
+
+.animate-scan {
+  animation: scanSweep 5.5s ease-in-out infinite;
+}
+
+.animate-beacon {
+  animation: statusBeacon 2.4s ease-in-out infinite;
+}
+
+.animate-spin {
+  animation: spin 0.85s linear infinite;
+}
+
+/* Progressive scroll reveal — visible by default if JS disabled */
+.reveal {
+  transition:
+    opacity 0.55s var(--ease-out),
+    transform 0.55s var(--ease-out);
+}
+
+html.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+html.js-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ecg-sweep,
+  .animate-scan,
+  .animate-beacon,
+  .animate-spin {
+    animation: none !important;
+  }
+
+  .animate-ecg-sweep {
+    display: none;
+  }
+
+  html.js-ready .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

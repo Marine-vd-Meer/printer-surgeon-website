@@ -1,0 +1,184 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CUSTOMER_JOURNEY } from '@/data/process';
+import { FAQ_ITEMS } from '@/data/faq';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import FaqAccordion from '@/components/sections/FaqAccordion.astro';
+import LocationCtaBand from '@/components/sections/LocationCtaBand.astro';
+import { ArrowRight, Stethoscope } from '@lucide/astro';
+
+const processFaqs = FAQ_ITEMS.filter(
+  (item) => item.category === 'process' || item.question.includes('located')
+);
+---
+
+<BaseLayout
+  title="How It Works | The Printer Surgeon Repair Process"
+  description="See how Printer Surgeon handles your printer or computer repair step-by-step in Menlo Park, Pretoria — from admission and diagnosis to approved repair, testing, and collection."
+  canonicalPath="/how-it-works"
+>
+  <section class="page-hero bg-tech-grid">
+    <div class="container page-hero__inner">
+      <span class="eyebrow">Transparent Workshop Journey</span>
+      <h1 class="page-hero__title">How the Treatment Process Works</h1>
+      <p class="page-hero__lead">
+        Bringing a broken printer or computer in for repair shouldn&rsquo;t feel uncertain. Here is
+        the clear, eight-step journey every device follows at Printer Surgeon in Menlo Park,
+        Pretoria.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 0.5rem;">
+        <a href="/book-a-repair" class="btn btn--primary">
+          <span>Book a Repair</span>
+          <ArrowRight size={17} aria-hidden="true" />
+        </a>
+        <a href="/contact#ask-the-surgeon" class="btn btn--secondary">
+          <Stethoscope size={17} aria-hidden="true" />
+          <span>Ask the Surgeon</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8-Step Customer Journey Timeline -->
+  <section class="section section--light bg-tech-grid--light" aria-labelledby="journey-heading">
+    <div class="container container--narrow">
+      <SectionHeading
+        eyebrow="Step-by-Step Workflow"
+        title="Eight Clear Stages From Intake to Collection"
+        lead="Every stage is structured around careful investigation, clear communication, and thorough verification."
+        headingId="journey-heading"
+      />
+
+      <ol class="journey-list">
+        {CUSTOMER_JOURNEY.map((step, idx) => (
+          <li class="journey-step reveal">
+            <div class="journey-step__track" aria-hidden="true">
+              <span class="journey-step__badge">{step.number}</span>
+              {idx < CUSTOMER_JOURNEY.length - 1 && <span class="journey-step__line"></span>}
+            </div>
+
+            <div class="journey-step__card">
+              <div class="journey-step__meta">
+                <span class:list={['phase-pill', `phase-pill--${step.phase.toLowerCase()}`]}>
+                  {step.phase}
+                </span>
+                <span class="journey-step__index">STEP {step.number} OF 08</span>
+              </div>
+              <h3 class="journey-step__title">{step.title}</h3>
+              <p class="journey-step__desc">{step.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <FaqAccordion
+    items={processFaqs}
+    eyebrow="Repair Process FAQ"
+    title="Questions About Bringing Your Device In"
+    lead="Clear answers about diagnosis, quotations, bookings, and our Menlo Park workshop."
+    surface="white"
+  />
+
+  <LocationCtaBand />
+</BaseLayout>
+
+<style>
+  .journey-list {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .journey-step {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 1.15rem;
+  }
+
+  .journey-step__track {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .journey-step__badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--navy-900);
+    border: 2px solid var(--cyan-400);
+    color: var(--cyan-400);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .journey-step__line {
+    width: 2px;
+    flex-grow: 1;
+    margin-block: 0.45rem;
+    background: linear-gradient(180deg, var(--cyan-500), var(--border-light-strong));
+  }
+
+  .journey-step__card {
+    background: var(--surface-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1.4rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .journey-step__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .phase-pill {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.22rem 0.58rem;
+    border-radius: var(--radius-full);
+    background: var(--surface-tint);
+    color: var(--cyan-800);
+  }
+
+  .phase-pill--treatment {
+    background: rgba(233, 30, 99, 0.12);
+    color: var(--magenta-600);
+  }
+
+  .phase-pill--discharge {
+    background: rgba(34, 197, 94, 0.14);
+    color: var(--success-700);
+  }
+
+  .journey-step__index {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+
+  .journey-step__title {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+  }
+
+  .journey-step__desc {
+    font-size: 0.96rem;
+    color: var(--text-secondary);
+    line-height: 1.68;
+  }
+</style>

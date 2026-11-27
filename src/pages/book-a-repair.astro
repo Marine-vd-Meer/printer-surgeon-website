@@ -1,0 +1,219 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BUSINESS, getTelUrl, getWhatsAppUrl } from '@/config/business';
+import BookRepairForm from '@/components/forms/BookRepairForm';
+import { MapPin, Phone, MessageCircle, Stethoscope, Navigation, ShieldCheck } from '@lucide/astro';
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+const telUrl = getTelUrl();
+const whatsappUrl = getWhatsAppUrl('Hello Printer Surgeon, I would like to enquire about booking a repair.');
+const mapsUrl = BUSINESS.location.googleMapsPlaceUrl || BUSINESS.location.googleMapsDirectionsUrl;
+---
+
+<BaseLayout
+  title="Book a Repair | Submit a Repair Enquiry"
+  description="Submit a printer, laptop, computer, or IT repair enquiry to Printer Surgeon in Menlo Park, Pretoria. Tell us your device make, model, and fault symptoms."
+  canonicalPath="/book-a-repair"
+>
+  <section class="page-hero bg-tech-grid">
+    <div class="container page-hero__inner">
+      <span class="eyebrow">Workshop Admission Intake</span>
+      <h1 class="page-hero__title">Book a Repair</h1>
+      <p class="page-hero__lead">
+        Share your device details and reported fault below so our team can review your enquiry and
+        advise you on the next step. Submitting an enquiry does not automatically confirm an
+        appointment or repair booking.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--navy bg-tech-grid" aria-label="Repair enquiry form">
+    <div class="container book-layout">
+      <!-- Primary Compact Admission Form -->
+      <div>
+        <BookRepairForm client:load turnstileSiteKey={turnstileSiteKey} />
+      </div>
+
+      <!-- Alternative Contact & Drop-off Sidebar -->
+      <aside class="book-aside">
+        <div class="aside-card">
+          <span class="eyebrow">Workshop Drop-Off</span>
+          <h2 class="aside-card__title">{BUSINESS.name}</h2>
+          <p class="aside-card__text">
+            <MapPin size={16} class="aside-card__icon" aria-hidden="true" />
+            <span>
+              <strong>{BUSINESS.location.streetAddress}</strong><br />
+              {BUSINESS.location.suburb}, {BUSINESS.location.city}, {BUSINESS.location.country}
+            </span>
+          </p>
+
+          <div class="aside-ox-badge">{BUSINESS.location.entranceNote}</div>
+
+          <a
+            href={mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--secondary btn--sm"
+            style="width: 100%;"
+          >
+            <Navigation size={15} aria-hidden="true" />
+            <span>Get Directions</span>
+          </a>
+        </div>
+
+        <div class="aside-card">
+          <span class="eyebrow">Alternative Contact Options</span>
+          <h2 class="aside-card__title">Prefer Direct Contact?</h2>
+          <p class="aside-card__muted">
+            You can also reach us via WhatsApp, telephone, or ask a general technical question
+            before bringing your device in.
+          </p>
+
+          <div class="aside-actions">
+            {whatsappUrl ? (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--whatsapp btn--sm"
+                style="width: 100%;"
+              >
+                <MessageCircle size={16} aria-hidden="true" />
+                <span>WhatsApp Us</span>
+              </a>
+            ) : (
+              <span
+                class="btn btn--secondary btn--sm"
+                aria-disabled="true"
+                style="width: 100%;"
+                title="Add whatsappDigits in src/config/business.ts to enable WhatsApp"
+              >
+                <MessageCircle size={16} aria-hidden="true" />
+                <span>WhatsApp (Pending Setup)</span>
+              </span>
+            )}
+
+            {telUrl ? (
+              <a href={telUrl} class="btn btn--secondary btn--sm" style="width: 100%;">
+                <Phone size={16} aria-hidden="true" />
+                <span>Call {BUSINESS.contact.phoneDisplay}</span>
+              </a>
+            ) : (
+              <span
+                class="btn btn--secondary btn--sm"
+                aria-disabled="true"
+                style="width: 100%;"
+                title="Add phoneHref in src/config/business.ts to enable Call Us"
+              >
+                <Phone size={16} aria-hidden="true" />
+                <span>Telephone (Pending Setup)</span>
+              </span>
+            )}
+
+            <a href="/contact#ask-the-surgeon" class="btn btn--secondary btn--sm" style="width: 100%;">
+              <Stethoscope size={16} aria-hidden="true" />
+              <span>Ask the Surgeon Instead</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="aside-note">
+          <ShieldCheck size={18} class="aside-card__icon" aria-hidden="true" />
+          <p>
+            This public intake form communicates securely via our server-side email pipeline and
+            remains completely isolated from our internal Workshop OS records.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .book-layout {
+    display: grid;
+    gap: clamp(1.75rem, 4vw, 2.75rem);
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .book-layout {
+      grid-template-columns: 1.35fr 0.65fr;
+    }
+  }
+
+  .book-aside {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .aside-card {
+    background: rgba(23, 54, 81, 0.72);
+    border: 1px solid var(--border-dark-strong);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .aside-card__title {
+    font-size: 1.22rem;
+    color: var(--text-inverse);
+  }
+
+  .aside-card__text {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.94rem;
+    color: var(--text-inverse-muted);
+    line-height: 1.65;
+  }
+
+  .aside-card__text strong {
+    color: var(--text-inverse);
+  }
+
+  .aside-card__icon {
+    color: var(--cyan-400);
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+
+  .aside-card__muted {
+    font-size: 0.9rem;
+    color: var(--text-inverse-muted);
+    line-height: 1.6;
+  }
+
+  .aside-ox-badge {
+    padding: 0.6rem 0.85rem;
+    border-radius: var(--radius-sm);
+    background: rgba(233, 30, 99, 0.2);
+    border: 1.5px solid rgba(244, 71, 130, 0.65);
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-align: center;
+  }
+
+  .aside-actions {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .aside-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 1rem 1.1rem;
+    border-radius: var(--radius-md);
+    background: rgba(9, 29, 50, 0.75);
+    border: 1px solid var(--border-dark);
+    font-size: 0.84rem;
+    color: var(--text-inverse-subtle);
+    line-height: 1.6;
+  }
+</style>

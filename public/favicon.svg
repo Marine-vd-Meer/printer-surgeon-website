@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#091D32"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#56CFFF" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Precision cross / printer geometry -->
+  <path d="M20 22h24v8H20z" stroke="#56CFFF" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M16 30h32a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V34a4 4 0 0 1 4-4z" fill="#173651" stroke="#56CFFF" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- ECG heartbeat trace inside printer bay -->
+  <path d="M18 38h7l3-6 4 12 3-6h11" stroke="#56CFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Magenta status pulse dot -->
+  <circle cx="46" cy="25" r="2.6" fill="#E91E63"/>
+</svg>
