@@ -1,6 +1,8 @@
 ---
+import { BUSINESS } from '@/config/business';
 import { PRIMARY_NAV } from '@/data/navigation';
 import BrandLogo from '@/components/ui/BrandLogo.astro';
+import { MapPin, ExternalLink } from '@lucide/astro';
 
 interface Props {
   currentPath: string;
@@ -18,9 +20,33 @@ const askHref =
   currentPath === '/' || currentPath.startsWith('/services') || currentPath.startsWith('/contact')
     ? '#ask-the-surgeon'
     : '/contact#ask-the-surgeon';
+
+const mapsUrl = BUSINESS.location.googleMapsPlaceUrl || BUSINESS.location.googleMapsDirectionsUrl;
 ---
 
 <header class="site-header" data-site-header>
+  <!-- High-visibility Address Bar -->
+  <div class="site-topbar">
+    <div class="container site-topbar__inner">
+      <a href="/contact" class="site-topbar__address">
+        <MapPin size={14} class="site-topbar__pin" aria-hidden="true" />
+        <span class="site-topbar__street">
+          {BUSINESS.location.streetAddress}, {BUSINESS.location.suburb}, {BUSINESS.location.city}
+        </span>
+        <span class="site-topbar__badge">{BUSINESS.location.entranceNote}</span>
+      </a>
+      <a
+        href={mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="site-topbar__directions"
+      >
+        <span>Directions</span>
+        <ExternalLink size={12} aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+
   <div class="container site-header__inner">
     <a href="/" class="site-header__brand">
       <BrandLogo />
@@ -88,16 +114,17 @@ const askHref =
     </nav>
 
     <div class="mobile-drawer__ctas">
-      <a href="/book-a-repair" class="btn btn--primary btn--lg" data-mobile-link>
-        Book a Repair
-      </a>
-      <a href={askHref} class="btn btn--secondary btn--lg" data-mobile-link>
+      <a href={askHref} class="btn btn--primary btn--lg" data-mobile-link>
         Ask the Surgeon
+      </a>
+      <a href="/book-a-repair" class="btn btn--secondary btn--lg" data-mobile-link>
+        Book a Repair
       </a>
     </div>
 
     <p class="mobile-drawer__meta">
-      311 Lynnwood Road, Menlo Park, Pretoria · <strong>Entrance in Ox Street</strong>
+      {BUSINESS.location.streetAddress}, {BUSINESS.location.suburb}, {BUSINESS.location.city} ·{' '}
+      <strong>{BUSINESS.location.entranceNote}</strong>
     </p>
   </div>
 </div>
@@ -153,14 +180,98 @@ const askHref =
     inset-inline: 0;
     z-index: 100;
     height: var(--header-height);
-    background-color: rgba(9, 29, 50, 0.72);
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(9, 29, 50, 0.78);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(86, 207, 255, 0.12);
+    border-bottom: 1px solid rgba(86, 207, 255, 0.14);
     transition:
       background-color var(--duration-base) ease,
       border-color var(--duration-base) ease,
       box-shadow var(--duration-base) ease;
+  }
+
+  .site-topbar {
+    height: 32px;
+    background: linear-gradient(90deg, rgba(6, 19, 34, 0.96), rgba(15, 42, 68, 0.96));
+    border-bottom: 1px solid rgba(86, 207, 255, 0.22);
+    flex-shrink: 0;
+  }
+
+  .site-topbar__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.76rem;
+  }
+
+  .site-topbar__address {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--text-inverse);
+    font-weight: 500;
+    min-width: 0;
+    transition: color var(--duration-fast) ease;
+  }
+
+  .site-topbar__address:hover {
+    color: var(--cyan-300);
+  }
+
+  .site-topbar__pin {
+    color: var(--cyan-400);
+    flex-shrink: 0;
+  }
+
+  .site-topbar__street {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .site-topbar__badge {
+    display: none;
+    padding: 0.12rem 0.48rem;
+    border-radius: var(--radius-xs);
+    background: rgba(233, 30, 99, 0.22);
+    border: 1px solid rgba(244, 71, 130, 0.5);
+    color: #ffb0cb;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 640px) {
+    .site-topbar__badge {
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+
+  .site-topbar__directions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cyan-400);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color var(--duration-fast) ease;
+  }
+
+  .site-topbar__directions:hover {
+    color: var(--text-inverse);
   }
 
   .site-header.is-scrolled {
@@ -170,7 +281,7 @@ const askHref =
   }
 
   .site-header__inner {
-    height: 100%;
+    flex: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;

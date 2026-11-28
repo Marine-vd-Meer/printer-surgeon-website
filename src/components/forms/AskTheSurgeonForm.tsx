@@ -1,4 +1,4 @@
-import { useCallback, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import {
   AlertCircle,
   CircleCheck,
@@ -63,6 +63,51 @@ export default function AskTheSurgeonForm({
   const startedAtRef = useRef<number>(Date.now());
   const idempotencyKeyRef = useRef<string>(generateIdempotencyKey());
   const submittingLockRef = useRef<boolean>(false);
+  const fullNameInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    const applyPrefill = (rawQuestion: string) => {
+      const trimmed = rawQuestion.trim();
+      if (!trimmed) return;
+      const autoSubject =
+        trimmed.length > 60 ? `${trimmed.slice(0, 57).trim()}...` : trimmed;
+      setIsSubmitted(false);
+      setValues((prev) => ({
+        ...prev,
+        question: trimmed,
+        subject: prev.subject.trim() ? prev.subject : autoSubject,
+      }));
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next.question;
+        delete next.subject;
+        return next;
+      });
+      setTimeout(() => {
+        fullNameInputRef.current?.focus();
+      }, 150);
+    };
+
+    const win = window as Window & { __psPendingQuestion?: string };
+    if (win.__psPendingQuestion) {
+      applyPrefill(win.__psPendingQuestion);
+      delete win.__psPendingQuestion;
+    }
+
+    const onPrefill = (event: Event) => {
+      const detail = (event as CustomEvent<{ question?: string }>).detail;
+      if (detail?.question) {
+        applyPrefill(detail.question);
+      } else {
+        setTimeout(() => {
+          fullNameInputRef.current?.focus();
+        }, 150);
+      }
+    };
+
+    window.addEventListener('ps:prefill-question', onPrefill);
+    return () => window.removeEventListener('ps:prefill-question', onPrefill);
+  }, []);
 
   const handleTurnstileToken = useCallback((token: string) => {
     setTurnstileToken(token);
@@ -270,6 +315,7 @@ export default function AskTheSurgeonForm({
             </span>
           </label>
           <input
+            ref={fullNameInputRef}
             id={`${formId}-fullName`}
             name="fullName"
             type="text"

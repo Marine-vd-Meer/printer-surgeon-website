@@ -76,7 +76,7 @@
   --container-narrow: 880px;
   --gutter: clamp(1.125rem, 3vw, 2.25rem);
   --section-py: clamp(4.25rem, 7.5vw, 6.75rem);
-  --header-height: 76px;
+  --header-height: 108px;
 
   /* Radii */
   --radius-xs: 4px;
